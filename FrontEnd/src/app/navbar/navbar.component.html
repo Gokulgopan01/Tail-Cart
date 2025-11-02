@@ -1,0 +1,35 @@
+<nav class="navbar">
+    <div class="nav-brand">
+        <h1>🐾 Tail Cart</h1>
+        <p>Make your pets safe</p>
+    </div>
+    
+    <div class="nav-links-container">
+        <div class="nav-links">
+            <button class="nav-link" routerLink="/home" routerLinkActive="active">HOME</button>
+            <button class="nav-link" routerLink="/shop" routerLinkActive="active">KEYCHAINS</button>
+            <button class="nav-link" routerLink="/document" routerLinkActive="active">DOCUMENTS</button>
+            <button class="nav-link" routerLink="/doctor-ai" routerLinkActive="active">Doctor AI</button>
+            <button class="nav-link" routerLink="/contact" routerLinkActive="active">Reach Us</button>
+        </div>
+        
+        <div class="nav-user">
+            <button class="nav-icon-btn" (click)="navigateToProfile()">
+                👤 My Account
+            </button>
+            <button class="nav-icon-btn cart-btn" routerLink="/cart">
+                🛒 Orders
+                <span class="cart-badge">{{ cartItems }}</span>
+            </button>
+            <button class="nav-icon-btn logout-btn" (click)="logout()">
+                🚪 Logout
+            </button>
+        </div>
+    </div>
+    
+    <button class="menu-toggle" id="menuToggle">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+</nav>

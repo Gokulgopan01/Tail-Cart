@@ -1,0 +1,341 @@
+/* Navbar with Your Theme Variables */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(247, 250, 252, 0.95); /* var(--light) with transparency */
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--gray-light);
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Scrolled state for navbar */
+.navbar.scrolled {
+    background: rgba(247, 250, 252, 0.98);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    box-shadow: 0 5px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Dark Theme Support */
+.dark-theme .navbar {
+    background: rgba(30, 41, 59, 0.95); /* var(--light) from dark theme */
+    border-bottom: 1px solid var(--gray-light);
+}
+
+.dark-theme .navbar.scrolled {
+    background: rgba(30, 41, 59, 0.98);
+}
+
+/* Brand Section */
+.nav-brand h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin: 0;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.dark-theme .nav-brand h1 {
+    color: var(--white);
+}
+
+.nav-brand p {
+    font-size: 0.75rem;
+    color: var(--gray);
+    margin: 0;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+.dark-theme .nav-brand p {
+    color: var(--gray);
+}
+
+/* Navigation Links Container */
+.nav-links-container {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+/* Main Navigation Links */
+.nav-links {
+    display: flex;
+    gap: 8px;
+}
+
+.nav-link {
+    background: transparent;
+    border: none;
+    padding: 12px 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--gray);
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-link::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    transition: left 0.3s ease;
+    z-index: -1;
+    border-radius: 25px;
+}
+
+.nav-link:hover {
+    color: var(--white);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(58, 134, 255, 0.3);
+}
+
+.nav-link:hover::before {
+    left: 0;
+}
+
+.nav-link.active {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: var(--white);
+    box-shadow: 0 4px 15px rgba(58, 134, 255, 0.4);
+}
+
+/* Dark theme link adjustments */
+.dark-theme .nav-link {
+    color: var(--gray);
+}
+
+.dark-theme .nav-link:hover {
+    color: var(--white);
+}
+
+/* User Actions Section */
+.nav-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-icon-btn {
+    background: var(--white);
+    border: 1px solid var(--gray-light);
+    padding: 10px 18px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--dark);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dark-theme .nav-icon-btn {
+    background: var(--white);
+    border: 1px solid var(--gray-light);
+    color: var(--dark);
+}
+
+.nav-icon-btn:hover {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: var(--white);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(58, 134, 255, 0.3);
+    border-color: transparent;
+}
+
+/* Cart Button Special Styling */
+.cart-btn {
+    position: relative;
+}
+
+.cart-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: var(--accent);
+    color: var(--white);
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: pulse 2s infinite;
+}
+
+/* Logout Button Special Styling */
+.logout-btn:hover {
+    background: linear-gradient(135deg, var(--accent), #FF006E);
+    box-shadow: 0 5px 15px rgba(255, 0, 110, 0.3);
+}
+
+/* Menu Toggle (Mobile) */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    gap: 4px;
+}
+
+.menu-toggle span {
+    width: 25px;
+    height: 3px;
+    background: var(--dark);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+.dark-theme .menu-toggle span {
+    background: var(--white);
+}
+
+/* Mobile Responsive */
+@media (max-width: 1024px) {
+    .navbar {
+        padding: 12px 5%;
+    }
+    
+    .nav-links-container {
+        gap: 20px;
+    }
+    
+    .nav-links {
+        gap: 4px;
+    }
+    
+    .nav-link {
+        padding: 10px 16px;
+        font-size: 0.85rem;
+    }
+    
+    .nav-icon-btn {
+        padding: 8px 14px;
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-links-container {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: var(--white);
+        backdrop-filter: blur(30px);
+        flex-direction: column;
+        padding: 30px 5%;
+        transform: translateY(-100%);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        border-bottom: 1px solid var(--gray-light);
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    }
+    
+    .dark-theme .nav-links-container {
+        background: var(--light);
+        border-bottom: 1px solid var(--gray-light);
+    }
+    
+    .nav-links-container.active {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+    }
+    
+    .nav-links {
+        flex-direction: column;
+        width: 100%;
+        gap: 10px;
+    }
+    
+    .nav-link {
+        width: 100%;
+        text-align: center;
+        padding: 15px 20px;
+        border-radius: 15px;
+        background: var(--white);
+    }
+    
+    .dark-theme .nav-link {
+        background: var(--white);
+        color: var(--dark);
+    }
+    
+    .nav-user {
+        flex-direction: column;
+        width: 100%;
+        gap: 10px;
+        margin-top: 20px;
+    }
+    
+    .nav-icon-btn {
+        width: 100%;
+        justify-content: center;
+        padding: 12px 20px;
+    }
+    
+    .menu-toggle {
+        display: flex;
+    }
+    
+    /* Hamburger Animation */
+    .menu-toggle.active span:nth-child(1) {
+        transform: rotate(45deg) translate(6px, 6px);
+    }
+    
+    .menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+    }
+    
+    .menu-toggle.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(6px, -6px);
+    }
+}
+
+/* Animations */
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+/* Add smooth transitions for theme switching */
+.navbar,
+.nav-link,
+.nav-icon-btn,
+.nav-brand h1,
+.nav-brand p {
+    transition: all 0.3s ease;
+}

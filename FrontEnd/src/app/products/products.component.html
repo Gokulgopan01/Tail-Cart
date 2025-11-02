@@ -1,0 +1,256 @@
+<div class="shop-page">
+  <!-- Hero Section -->
+  <section class="shop-hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">Premium Collection</div>
+      <h1>Pet Essentials</h1>
+      <p>Discover premium products for your beloved pets</p>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-number">1000+</div>
+          <div class="stat-label">Happy Pets</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">4.9★</div>
+          <div class="stat-label">Customer Rating</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">24/7</div>
+          <div class="stat-label">Support</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <section class="shop-main-section">
+    <div class="container">
+      <div class="shop-layout">
+        <!-- Sidebar Filters -->
+        <aside class="filter-sidebar">
+          <div class="filter-card">
+            <div class="filter-header">
+              <h3>Filters</h3>
+              <button class="clear-filters">Clear All</button>
+            </div>
+            
+            <div class="filter-section">
+              <h4>Price Range</h4>
+              <div class="price-range">
+                <div class="range-slider">
+                  <span class="price-value">$0 - $500</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="filter-section">
+              <h4>Categories</h4>
+              <div class="category-filters">
+                <label class="filter-checkbox">
+                  <input type="checkbox" [(ngModel)]="filters.categories.foodToppers">
+                  <span class="checkmark"></span>
+                  <span class="filter-label">Food Toppers</span>
+                  <span class="product-count">(24)</span>
+                </label>
+                <label class="filter-checkbox">
+                  <input type="checkbox" [(ngModel)]="filters.categories.milkReplacers">
+                  <span class="checkmark"></span>
+                  <span class="filter-label">Milk Replacers</span>
+                  <span class="product-count">(18)</span>
+                </label>
+                <label class="filter-checkbox">
+                  <input type="checkbox" [(ngModel)]="filters.categories.cannedFood">
+                  <span class="checkmark"></span>
+                  <span class="filter-label">Canned Food</span>
+                  <span class="product-count">(32)</span>
+                </label>
+                <label class="filter-checkbox">
+                  <input type="checkbox" [(ngModel)]="filters.categories.vetDiets">
+                  <span class="checkmark"></span>
+                  <span class="filter-label">Veterinary Diets</span>
+                  <span class="product-count">(15)</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="filter-section">
+              <h4>Rating</h4>
+              <div class="rating-filters">
+                <label class="rating-option">
+                  <input type="radio" name="rating">
+                  <span class="stars">★★★★★</span>
+                  <span class="rating-count">(128)</span>
+                </label>
+                <label class="rating-option">
+                  <input type="radio" name="rating">
+                  <span class="stars">★★★★☆</span>
+                  <span class="rating-count">(64)</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Products Grid -->
+        <main class="products-main">
+          <div class="products-header">
+            <div class="header-content">
+              <h2>Our Products</h2>
+              <p>Premium quality products for your furry companions</p>
+            </div>
+            <div class="sort-options">
+              <select class="sort-select">
+                <option>Sort by: Featured</option>
+                <option>Price: Low to High</option>
+                <option>Price: High to Low</option>
+                <option>Customer Reviews</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="products-grid">
+            <div class="product-card" *ngFor="let product of paginatedProducts" (click)="openProductModal(product)">
+              <div class="product-image">
+                <img [src]="product.image" [alt]="product.model">
+                <div class="product-tags">
+                  <span class="tag hot-sale" *ngIf="product.price < 400">Hot Sale</span>
+                  <span class="tag offer" *ngIf="product.price > 400">Premium</span>
+                </div>
+                <div class="product-overlay">
+                  <button class="quick-view-btn">Quick View</button>
+                </div>
+              </div>
+              <div class="product-info">
+                <h3 class="product-model">{{ product.model }}</h3>
+                <p class="product-description">{{ product.product_info }}</p>
+                <div class="product-meta">
+                  <div class="product-price">${{ product.price }}</div>
+                  <div class="product-reviews">
+                    <span class="stars">★★★★★</span>
+                    <span class="review-count">({{ product.reviews || '50' }})</span>
+                  </div>
+                </div>
+                <button class="add-to-cart-mini">
+                  <i class="fas fa-shopping-cart"></i>
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pagination -->
+          <div class="pagination" *ngIf="products.length > 0">
+            <button 
+              class="pagination-btn prev" 
+              [disabled]="currentPage === 1"
+              (click)="previousPage()">
+              <i class="fas fa-chevron-left"></i>
+              Previous
+            </button>
+            
+            <div class="page-numbers">
+              <span class="current-page">{{ currentPage }}</span>
+              <span class="total-pages">of {{ totalPages }}</span>
+            </div>
+            
+            <button 
+              class="pagination-btn next" 
+              [disabled]="currentPage === totalPages"
+              (click)="nextPage()">
+              Next
+              <i class="fas fa-chevron-right"></i>
+            </button>
+          </div>
+        </main>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Product Modal -->
+<div class="modal-overlay" *ngIf="selectedProduct" (click)="closeModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <button class="close-btn" (click)="closeModal()">
+      <i class="fas fa-times"></i>
+    </button>
+    
+    <div class="modal-product">
+      <div class="modal-image">
+        <img [src]="selectedProduct.image" [alt]="selectedProduct.model">
+        <div class="modal-tags">
+          <span class="tag hot-sale" *ngIf="selectedProduct.price < 400">Hot Sale</span>
+          <span class="tag offer" *ngIf="selectedProduct.price > 400">Premium</span>
+        </div>
+      </div>
+      
+      <div class="modal-details">
+        <div class="modal-header">
+          <h2>{{ selectedProduct.model }}</h2>
+          <div class="modal-price">${{ selectedProduct.price }}</div>
+        </div>
+        
+        <p class="product-info">{{ selectedProduct.product_info }}</p>
+        
+        <div class="modal-specs">
+          <div class="spec-item">
+            <i class="fas fa-paw"></i>
+            <div class="spec-content">
+              <span class="spec-label">Breed</span>
+              <span class="spec-value">{{ selectedProduct.breed }}</span>
+            </div>
+          </div>
+          <div class="spec-item">
+            <i class="fas fa-box"></i>
+            <div class="spec-content">
+              <span class="spec-label">In Stock</span>
+              <span class="spec-value">{{ selectedProduct.quantity }} units</span>
+            </div>
+          </div>
+          <div class="spec-item">
+            <i class="fas fa-shipping-fast"></i>
+            <div class="spec-content">
+              <span class="spec-label">Delivery</span>
+              <span class="spec-value">Free Shipping</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="modal-reviews">
+          <div class="rating-display">
+            <span class="stars">★★★★★</span>
+            <span class="review-count">({{ selectedProduct.reviews || '50' }} reviews)</span>
+          </div>
+          <div class="rating-text">Excellent based on customer reviews</div>
+        </div>
+        
+        <div class="modal-actions">
+          <div class="quantity-selector">
+            <button class="quantity-btn minus">-</button>
+            <span class="quantity">1</span>
+            <button class="quantity-btn plus">+</button>
+          </div>
+          <button class="add-to-cart-btn" (click)="addToCart(selectedProduct)">
+            <i class="fas fa-shopping-cart"></i>
+            Add to Cart
+          </button>
+        </div>
+        
+        <div class="product-features">
+          <div class="feature">
+            <i class="fas fa-shield-alt"></i>
+            <span>1 Year Warranty</span>
+          </div>
+          <div class="feature">
+            <i class="fas fa-truck"></i>
+            <span>Free Delivery</span>
+          </div>
+          <div class="feature">
+            <i class="fas fa-undo"></i>
+            <span>30-Day Returns</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

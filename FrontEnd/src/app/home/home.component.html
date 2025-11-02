@@ -1,0 +1,170 @@
+<!-- Home Section -->
+<div class="home-container">
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="badge">Premium Pet Safety</div>
+        <h2 class="hero-subtitle">Protect Your Pets With</h2>
+        <h1 class="hero-title">QR <span class="gradient-text">Keychains</span></h1>
+        <p class="hero-description">If someone finds your pet, scanning the QR on their keychain will show your contact details instantly.</p>
+        <div class="hero-buttons">
+          <button class="btn btn-primary" (click)="navigateToProfile()">
+            {{ hasProfile ? 'My Profile' : 'Create Owner Profile' }}
+          </button>
+          <button class="btn btn-secondary" (click)="navigateTo('/shop')">Shop Now</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="stat-number">5000+</div>
+            <div class="stat-label">Pets Protected</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">98%</div>
+            <div class="stat-label">Recovery Rate</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">24/7</div>
+            <div class="stat-label">Support</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- Features Grid -->
+  <section class="features-section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">What We Offer</h2>
+        <p class="section-subtitle">Safety, convenience, and care for your beloved pets</p>
+        <div class="section-divider"></div>
+      </div>
+      
+      <div class="features-grid">
+        <!-- Pet Finder -->
+        <div class="feature-card">
+          <div class="feature-icon-wrapper">
+            <div class="feature-icon">🔍</div>
+            <div class="icon-bg"></div>
+          </div>
+          <h3>Lost & Found QR</h3>
+          <p>Anyone who finds your pet can scan their QR keychain and instantly see your contact details.</p>
+          <button class="feature-btn">Learn More</button>
+        </div>
+
+        <!-- Health Documents -->
+        <div class="feature-card">
+          <div class="feature-icon-wrapper">
+            <div class="feature-icon">📋</div>
+            <div class="icon-bg"></div>
+          </div>
+          <h3>Pet Health Records</h3>
+          <p>Upload vaccination cards, vet prescriptions, and important medical history securely.</p>
+          <button class="feature-btn" (click)="navigateTo('/document')">Manage Documents</button>
+        </div>
+
+        <!-- Pet Supplies -->
+        <div class="feature-card">
+          <div class="feature-icon-wrapper">
+            <div class="feature-icon">🛒</div>
+            <div class="icon-bg"></div>
+          </div>
+          <h3>Keychain Store</h3>
+          <p>Choose from stylish designs of QR-enabled pet keychains.</p>
+          <button class="feature-btn" (click)="navigateTo('/shop')">Browse Models</button>
+        </div>
+
+        <!-- Veterinary Care -->
+        <div class="feature-card">
+          <div class="feature-icon-wrapper">
+            <div class="feature-icon">🏥</div>
+            <div class="icon-bg"></div>
+          </div>
+          <h3>Emergency Info</h3>
+          <p>Add your pet's contact details to your profile so rescuers know where to go in an emergency.</p>
+          <button class="feature-btn">Add Vet Details</button>
+        </div>
+
+        <!-- Pet Training -->
+        <div class="feature-card">
+          <div class="feature-icon-wrapper">
+            <div class="feature-icon">🎓</div>
+            <div class="icon-bg"></div>
+          </div>
+          <h3>Doctor Ai</h3>
+          <p>Ask your queries directly to Ai powered doctor and get instant replies.</p>
+          <button class="feature-btn" (click)="navigateTo('/training')">View Guides</button>
+        </div>
+
+        <!-- Pet Grooming -->
+        <div class="feature-card">
+          <div class="feature-icon-wrapper">
+            <div class="feature-icon">✂️</div>
+            <div class="icon-bg"></div>
+          </div>
+          <h3>Future Services</h3>
+          <p>We're working to bring grooming and boarding partners soon.</p>
+          <button class="feature-btn">Coming Soon</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Category Showcase -->
+  <section class="category-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Choose Your Keychain</h2>
+        <p class="section-subtitle">Designed for every type of pet personality</p>
+      </div>
+      
+      <div class="category-grid">
+        <div class="category-card dogs" (click)="navigateTo('/shop')">
+          <div class="category-overlay"></div>
+          <div class="category-content">
+            <h3>Dog Keychains</h3>
+            <p>Durable tags designed for active dogs</p>
+            <button class="btn-category">Shop Now</button>
+          </div>
+          <div class="category-badge">Most Popular</div>
+        </div>
+
+        <div class="category-card cats" (click)="navigateTo('/shop')">
+          <div class="category-overlay"></div>
+          <div class="category-content">
+            <h3>Cat Keychains</h3>
+            <p>Lightweight designs perfect for curious cats</p>
+            <button class="btn-category">Shop Now</button>
+          </div>
+        </div>
+
+        <div class="category-card birds" (click)="navigateTo('/shop')">
+          <div class="category-overlay"></div>
+          <div class="category-content">
+            <h3>Other Pets</h3>
+            <p>Custom keychains for birds, fish tanks, and more</p>
+            <button class="btn-category">Shop Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-content">
+        <h2>Ready to Protect Your Pet?</h2>
+        <p>Join thousands of pet owners who trust Tail Cart for their pet's safety</p>
+        <button class="btn btn-primary" (click)="navigateTo('/shop')">
+          Get Started Today
+        </button>
+      </div>
+    </div>
+  </section>
+</div>
